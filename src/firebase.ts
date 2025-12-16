@@ -2,16 +2,16 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
-// Replace these values with your Firebase Project Configuration
-// You generally put these in a .env file (e.g. REACT_APP_API_KEY) for Vercel
+// Configuration using Environment Variables
+// These values are injected by Vercel at build time.
 const firebaseConfig = {
-  apiKey: "AIzaSyAtbzvGBQUDksjB8BY_RmR5VwdkQtkKkWU",
-  authDomain: "projectv2-a5e92.firebaseapp.com",
-  projectId: "projectv2-a5e92",
-  storageBucket: "projectv2-a5e92.firebasestorage.app",
-  messagingSenderId: "473957986972",
-  appId: "1:473957986972:web:3f9f19ec9f1d2fb898b359",
-  measurementId: "G-S46Z4GDREE"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
 const app = initializeApp(firebaseConfig);
